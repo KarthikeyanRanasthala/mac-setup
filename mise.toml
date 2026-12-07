@@ -12,6 +12,13 @@ show_pathbar = true
 show_status_bar = true
 preferred_view_style = "list"
 
+[bootstrap.macos.defaults."com.apple.finder"]
+ShowSidebar = true
+
+[bootstrap.macos.defaults."com.apple.screencapture"]
+location = "~/Documents/screenshots"
+location-screenshot = "~/Documents/screenshots"
+
 [bootstrap.macos.defaults."com.google.Chrome"]
 DefaultDownloadDirectory = '${users}/${user_name}/Downloads/Chrome'
 
@@ -37,6 +44,7 @@ compinit
 
 [bootstrap.directories."~/Downloads/Chrome"]
 [bootstrap.directories."~/Downloads/Brave"]
+[bootstrap.directories."~/Documents/screenshots"]
 [bootstrap.directories."~/workspace"]
 [bootstrap.directories."~/workspace/personal"]
 [bootstrap.directories."~/workspace/lottiefiles"]
