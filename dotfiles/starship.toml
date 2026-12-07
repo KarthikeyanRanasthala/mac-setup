@@ -1,0 +1,22 @@
+add_newline = false
+format = "$directory$git_branch\n$character"
+right_format = "$status$cmd_duration$time"
+
+[directory]
+truncation_length = 3
+
+[git_branch]
+format = " [$branch]($style)"
+
+[status]
+disabled = false
+format = " [$status]($style)"
+
+[cmd_duration]
+min_time = 2000
+format = " [$duration]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = " [$time]($style)"

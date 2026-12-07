@@ -1,0 +1,58 @@
+[settings]
+# read version files used by other version managers, such as .nvmrc
+idiomatic_version_file_enable_tools = ['node']
+
+[bootstrap.macos.dock]
+autohide = true
+orientation = "right"
+show_recents = false
+
+[bootstrap.macos.finder]
+show_pathbar = true
+show_status_bar = true
+preferred_view_style = "list"
+
+[bootstrap.mise_shell_activate]
+zshrc = "activate"
+
+[dotfiles]
+"~/.gitconfig" = { source = "./dotfiles/gitconfig", mode = "copy" }
+"~/.gitignore_global" = { source = "./dotfiles/gitignore_global", mode = "copy" }
+"~/.config/starship.toml" = { source = "./dotfiles/starship.toml", mode = "copy" }
+"~/.zshrc/starship" = { block = '''
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+''' }
+"~/.zshrc/completion" = { block = '''
+autoload -Uz compinit
+compinit
+''' }
+
+[bootstrap.directories."~/Downloads/Chrome"]
+[bootstrap.directories."~/Downloads/Brave"]
+[bootstrap.directories."~/workspace"]
+[bootstrap.directories."~/workspace/personal"]
+[bootstrap.directories."~/workspace/lottiefiles"]
+
+[bootstrap.hooks.pre-packages]
+run = '''
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install || true
+  echo "Complete the Command Line Tools installation, then rerun mise bootstrap."
+  exit 1
+fi
+'''
+
+[bootstrap.macos.trackpad]
+tap_to_click = true
+
+[tasks.bootstrap]
+description = 'Clear Dock pins and stacks'
+run = [
+  'defaults delete com.apple.dock persistent-apps 2>/dev/null || true',
+  'defaults delete com.apple.dock persistent-others 2>/dev/null || true',
+]
+
+[bootstrap.hooks.final]
+run = 'killall Dock || true'
