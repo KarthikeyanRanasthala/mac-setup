@@ -12,6 +12,12 @@ show_pathbar = true
 show_status_bar = true
 preferred_view_style = "list"
 
+[bootstrap.macos.defaults."com.google.Chrome"]
+DefaultDownloadDirectory = '${users}/${user_name}/Downloads/Chrome'
+
+[bootstrap.macos.defaults."com.brave.Browser"]
+DefaultDownloadDirectory = '${users}/${user_name}/Downloads/Brave'
+
 [bootstrap.mise_shell_activate]
 zshrc = "activate"
 
