@@ -29,6 +29,7 @@ DefaultDownloadDirectory = '${users}/${user_name}/Downloads/Brave'
 zshrc = "activate"
 
 [dotfiles]
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 "~/.gitconfig" = { source = "./dotfiles/gitconfig", mode = "copy" }
 "~/.gitignore_global" = { source = "./dotfiles/gitignore_global", mode = "copy" }
 "~/.config/starship.toml" = { source = "./dotfiles/starship.toml", mode = "copy" }
