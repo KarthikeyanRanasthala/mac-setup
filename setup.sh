@@ -30,7 +30,7 @@ require_command brew
 require_command mise
 
 log "configuring global mise tools"
-mise use --global --yes node@lts pnpm@latest rust@stable
+mise use --global --yes node@lts pnpm@latest rust@stable uv@latest bitwarden-secrets-manager@latest 'pypi:litellm[extras=proxy,python=3.12]@latest'
 ok "global mise tools configured"
 
 log "running mise bootstrap"

@@ -32,6 +32,8 @@ zshrc = "activate"
 "~/.gitconfig" = { source = "./dotfiles/gitconfig", mode = "copy" }
 "~/.gitignore_global" = { source = "./dotfiles/gitignore_global", mode = "copy" }
 "~/.config/starship.toml" = { source = "./dotfiles/starship.toml", mode = "copy" }
+"~/.config/zsh/litellm-proxy.zsh" = { source = "./dotfiles/litellm-proxy.zsh", mode = "copy" }
+"~/.zshrc/litellm-proxy" = { line = '[[ ! -r "$HOME/.config/zsh/litellm-proxy.zsh" ]] || source "$HOME/.config/zsh/litellm-proxy.zsh"' }
 "~/.zshrc/starship" = { block = '''
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"

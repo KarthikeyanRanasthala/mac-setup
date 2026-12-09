@@ -12,7 +12,7 @@ With Homebrew and mise installed and available in your terminal, run this from t
 
 The script runs these steps in order.
 
-1. **Configure developer tools.** It checks for `brew` and `mise`, then uses mise to select Node.js LTS, the latest pnpm, and stable Rust globally.
+1. **Configure developer tools.** It checks for `brew` and `mise`, then uses mise to install Node.js LTS, stable Rust, and the latest versions of pnpm, uv, and LiteLLM with its proxy dependencies for your user account.
 2. **Apply the Mac and shell settings.** Mise creates `~/workspace/personal` and `~/workspace/lottiefiles` for projects. It creates `~/Documents/screenshots` for screenshots and sets the Chrome and Brave download defaults to `~/Downloads/Chrome` and `~/Downloads/Brave`. It also configures the Dock, Finder, trackpad, Git, and the Starship prompt for zsh. See [mise.toml](mise.toml) and the [dotfiles](dotfiles/).
 3. **Install apps and utilities.** Homebrew installs the packages listed in the [Brewfile](Brewfile), including the browsers, terminal tools, and desktop apps.
 
